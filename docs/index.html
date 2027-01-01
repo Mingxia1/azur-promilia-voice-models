@@ -586,7 +586,7 @@
 
     <footer>
       <span>GPT-SoVITS v2ProPlus · <a href="https://github.com/Mingxia1/azur-promilia-voice-models" target="_blank" rel="noopener">Mingxia1/azur-promilia-voice-models</a></span>
-      <span><span data-i18n="footerWiki">更多角色与地图资料：</span><a href="https://promilia.kiraralink.com/" target="_blank" rel="noopener">promilia.kiraralink.com</a></span>
+      <span><span data-i18n="footerWiki">更多角色与地图资料：</span> <a href="https://promilia.kiraralink.com/" target="_blank" rel="noopener">promilia.kiraralink.com</a></span>
     </footer>
   </main>
 
@@ -594,7 +594,7 @@
     <div class="dock-inner">
       <img class="dock-avatar" id="dock-avatar" src="assets/logo.png" alt="" />
       <div>
-        <div class="dock-title" id="dock-title" data-i18n="dockIdle">点击任意角色试听样音</div>
+        <div class="dock-title" id="dock-title">点击任意角色试听样音</div>
         <div class="dock-sub" id="dock-sub">GPT-SoVITS v2ProPlus · ZH / JA</div>
       </div>
       <audio class="dock-audio" id="audio-player" controls preload="none"></audio>
@@ -616,10 +616,10 @@
         modeNative: "母语样音",
         modeCross: "跨语种样音",
         lineLabel: "试听台词：",
-        zhNative: "中文模型 · 中配",
-        jaNative: "日文模型 · 日配",
-        zhCross: "中文模型 · 跨日配",
-        jaCross: "日文模型 · 跨中配",
+        zhNative: "中文模型",
+        jaNative: "日文模型",
+        zhCross: "中文 · 跨日语",
+        jaCross: "日文 · 跨中文",
         downloadZip: "下载模型",
         dockIdle: "点击任意角色试听样音",
         footerWiki: "更多角色与地图资料：",
@@ -631,10 +631,10 @@
         modeNative: "Native Samples",
         modeCross: "Cross-Lingual",
         lineLabel: "Sample line:",
-        zhNative: "ZH Model · Chinese",
-        jaNative: "JA Model · Japanese",
-        zhCross: "ZH Model · Cross-JA",
-        jaCross: "JA Model · Cross-ZH",
+        zhNative: "Chinese (ZH)",
+        jaNative: "Japanese (JA)",
+        zhCross: "ZH → Japanese",
+        jaCross: "JA → Chinese",
         downloadZip: "Download ZIP",
         dockIdle: "Select any character to preview",
         footerWiki: "Explore characters & maps:",
@@ -645,6 +645,7 @@
     let uiLang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
     let sampleMode = "native";
     let activeKey = "";
+    let activeTrack = null;
 
     const gridEl = document.getElementById("char-grid");
     const audioEl = document.getElementById("audio-player");
@@ -660,6 +661,30 @@
     const eqSvg = '<span class="eq" aria-hidden="true"><span></span><span></span><span></span></span>';
     const dlSvg = '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
 
+    function trackLabel(modelLang, mode) {
+      const t = I18N[uiLang];
+      if (modelLang === "zh") return mode === "native" ? t.zhNative : t.zhCross;
+      return mode === "native" ? t.jaNative : t.jaCross;
+    }
+
+    function updateDockMeta() {
+      const t = I18N[uiLang];
+      if (!activeTrack) {
+        dockTitle.textContent = t.dockIdle;
+        dockSub.textContent = "GPT-SoVITS v2ProPlus · ZH / JA";
+        return;
+      }
+      const c = CHARACTERS.find((x) => x.id === activeTrack.charId);
+      if (!c) return;
+      const cname = uiLang === "zh" ? c.nameZh : c.nameEn;
+      const lbl = trackLabel(activeTrack.modelLang, activeTrack.mode);
+      dockAvatar.src = c.avatar;
+      dockAvatar.alt = cname;
+      dockTitle.textContent = `${cname} · ${lbl}`;
+      dockSub.textContent = SAMPLE_LINES[activeTrack.spokenLang] || "";
+      dockDl.href = activeTrack.modelLang === "zh" ? c.zh.url : c.ja.url;
+    }
+
     function applyI18n() {
       const t = I18N[uiLang];
       document.documentElement.lang = uiLang === "zh" ? "zh-CN" : "en";
@@ -668,7 +693,10 @@
         const key = el.dataset.i18n;
         if (t[key]) el.textContent = t[key];
       });
-      linePreview.textContent = uiLang === "zh" ? SAMPLE_LINES.zh : SAMPLE_LINES.ja;
+      linePreview.textContent = activeTrack
+        ? (SAMPLE_LINES[activeTrack.spokenLang] || SAMPLE_LINES.zh)
+        : (uiLang === "zh" ? SAMPLE_LINES.zh : SAMPLE_LINES.ja);
+      updateDockMeta();
       renderGrid();
     }
 
@@ -680,13 +708,13 @@
 
         const zhSrc = sampleMode === "native" ? c.zh.sampleZh : c.zh.sampleJa;
         const zhDur = sampleMode === "native" ? c.zh.durZh : c.zh.durJa;
-        const zhLbl = sampleMode === "native" ? t.zhNative : t.zhCross;
+        const zhLbl = trackLabel("zh", sampleMode);
         const zhSpokenLang = sampleMode === "native" ? "zh" : "ja";
         const zhKey = `${c.id}-zh-${sampleMode}`;
 
         const jaSrc = sampleMode === "native" ? c.ja.sampleJa : c.ja.sampleZh;
         const jaDur = sampleMode === "native" ? c.ja.durJa : c.ja.durZh;
-        const jaLbl = sampleMode === "native" ? t.jaNative : t.jaCross;
+        const jaLbl = trackLabel("ja", sampleMode);
         const jaSpokenLang = sampleMode === "native" ? "ja" : "zh";
         const jaKey = `${c.id}-ja-${sampleMode}`;
 
@@ -703,7 +731,7 @@
             </div>
             <div class="model-rows">
               <div class="model-row">
-                <button type="button" class="play-btn" data-key="${zhKey}" data-src="${zhSrc}" data-name="${primary}" data-label="${zhLbl}" data-avatar="${c.avatar}" data-url="${c.zh.url}" data-lang="${zhSpokenLang}" aria-pressed="${activeKey === zhKey}">
+                <button type="button" class="play-btn" data-key="${zhKey}" data-cid="${c.id}" data-mlang="zh" data-mode="${sampleMode}" data-src="${zhSrc}" data-lang="${zhSpokenLang}" aria-pressed="${activeKey === zhKey}">
                   <span class="play-circle">${activeKey === zhKey && !audioEl.paused ? eqSvg : playSvg}</span>
                   <span class="play-label">${zhLbl}</span>
                   <span class="play-dur">${zhDur.toFixed(1)}s</span>
@@ -711,7 +739,7 @@
                 <a class="dl-link" href="${c.zh.url}" aria-label="Download ${primary} ZH ZIP">${dlSvg}<span>${c.zh.mb} MB</span></a>
               </div>
               <div class="model-row">
-                <button type="button" class="play-btn" data-key="${jaKey}" data-src="${jaSrc}" data-name="${primary}" data-label="${jaLbl}" data-avatar="${c.avatar}" data-url="${c.ja.url}" data-lang="${jaSpokenLang}" aria-pressed="${activeKey === jaKey}">
+                <button type="button" class="play-btn" data-key="${jaKey}" data-cid="${c.id}" data-mlang="ja" data-mode="${sampleMode}" data-src="${jaSrc}" data-lang="${jaSpokenLang}" aria-pressed="${activeKey === jaKey}">
                   <span class="play-circle">${activeKey === jaKey && !audioEl.paused ? eqSvg : playSvg}</span>
                   <span class="play-label">${jaLbl}</span>
                   <span class="play-dur">${jaDur.toFixed(1)}s</span>
@@ -734,12 +762,14 @@
         return;
       }
       activeKey = key;
-      dockAvatar.src = btn.dataset.avatar;
-      dockAvatar.alt = btn.dataset.name;
-      dockTitle.textContent = `${btn.dataset.name} · ${btn.dataset.label}`;
-      dockSub.textContent = SAMPLE_LINES[btn.dataset.lang] || "";
-      dockDl.href = btn.dataset.url;
-      linePreview.textContent = SAMPLE_LINES[btn.dataset.lang] || linePreview.textContent;
+      activeTrack = {
+        charId: btn.dataset.cid,
+        modelLang: btn.dataset.mlang,
+        mode: btn.dataset.mode,
+        spokenLang: btn.dataset.lang
+      };
+      updateDockMeta();
+      linePreview.textContent = SAMPLE_LINES[activeTrack.spokenLang] || linePreview.textContent;
       audioEl.src = btn.dataset.src;
       audioEl.play().catch(() => {});
       renderGrid();
