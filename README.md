@@ -12,23 +12,27 @@
 
 **简体中文** · [English](README.en.md)
 
-[![Online Audition](https://img.shields.io/badge/在线试听墙-GitHub_Pages-0EA5E9?style=flat-square)](https://mingxia1.github.io/azur-promilia-voice-models/)
+[![试听页](https://img.shields.io/badge/试听页-GitHub_Pages-0EA5E9?style=flat-square)](https://mingxia1.github.io/azur-promilia-voice-models/)
 [![KiraPromilia Wiki](https://img.shields.io/badge/KiraPromilia_Wiki-promilia.kiraralink.com-F59E0B?style=flat-square)](https://promilia.kiraralink.com/)
 [![Architecture](https://img.shields.io/badge/GPT--SoVITS-v2ProPlus-3B82F6?style=flat-square)](https://github.com/RVC-Boss/GPT-SoVITS)
 [![Models](https://img.shields.io/badge/Models-24_(12_Characters)-10B981?style=flat-square)](#模型列表)
 [![Release](https://img.shields.io/badge/Release-v1.0.0-6366F1?style=flat-square)](https://github.com/Mingxia1/azur-promilia-voice-models/releases/tag/v1.0.0)
 
-[在线试听墙](https://mingxia1.github.io/azur-promilia-voice-models/) · [模型列表](#模型列表) · [快速下载](#快速下载) · [本地推理](#本地推理) · [Colab 推理](#colab-在线推理) · [星原旅谣百科](#相关项目) · [免责声明](#免责声明)
+[试听页](https://mingxia1.github.io/azur-promilia-voice-models/) · [模型列表](#模型列表) · [快速下载](#快速下载) · [本地推理](#本地推理) · [Colab 推理](#colab-在线推理) · [星原旅谣百科](#相关项目) · [免责声明](#免责声明)
 
 </div>
 
 ---
 
-本仓库收录《蓝色星原：旅谣》（Azur Promilia）角色基于 **GPT-SoVITS `v2ProPlus`** 的独立中文（`ZH`）与日文（`JA`）语音合成模型，以及配套下载脚本、本地离线推理工具、在线试听页与 Google Colab 工作台。
+本仓库收录《蓝色星原：旅谣》（Azur Promilia）角色基于 **GPT-SoVITS `v2ProPlus`** 的独立中文（`ZH`）与日文（`JA`）语音合成模型，以及下载脚本、本地离线推理工具、[试听页](https://mingxia1.github.io/azur-promilia-voice-models/)与 Google Colab 工作台。
 
-> [!TIP]
-> 🎧 **在线点播全部 24 个模型的样音**：访问 **[角色语音在线试听墙](https://mingxia1.github.io/azur-promilia-voice-models/)**
-> 🌐 **查阅角色图鉴、交互动态大地图与奇波数据**：访问配套玩家百科 **[KiraPromilia · 星原旅谣百科（promilia.kiraralink.com）](https://promilia.kiraralink.com/)**
+<a href="https://promilia.kiraralink.com/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/wiki-card-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/wiki-card-light.svg" />
+    <img src="assets/wiki-card-light.svg" width="100%" alt="KiraPromilia · 星原旅谣百科 (promilia.kiraralink.com)" />
+  </picture>
+</a>
 
 ## 模型列表
 

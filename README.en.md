@@ -12,23 +12,27 @@
 
 [简体中文](README.md) · **English**
 
-[![Online Audition](https://img.shields.io/badge/Voice_Audition-GitHub_Pages-0EA5E9?style=flat-square)](https://mingxia1.github.io/azur-promilia-voice-models/)
+[![Voice Preview](https://img.shields.io/badge/Voice_Preview-GitHub_Pages-0EA5E9?style=flat-square)](https://mingxia1.github.io/azur-promilia-voice-models/)
 [![KiraPromilia Wiki](https://img.shields.io/badge/KiraPromilia_Wiki-promilia.kiraralink.com-F59E0B?style=flat-square)](https://promilia.kiraralink.com/)
 [![Architecture](https://img.shields.io/badge/GPT--SoVITS-v2ProPlus-3B82F6?style=flat-square)](https://github.com/RVC-Boss/GPT-SoVITS)
 [![Models](https://img.shields.io/badge/Models-24_(12_Characters)-10B981?style=flat-square)](#model-catalog)
 [![Release](https://img.shields.io/badge/Release-v1.0.0-6366F1?style=flat-square)](https://github.com/Mingxia1/azur-promilia-voice-models/releases/tag/v1.0.0)
 
-[Voice Audition](https://mingxia1.github.io/azur-promilia-voice-models/) · [Model Catalog](#model-catalog) · [Quick Download](#quick-download) · [Local Inference](#local-inference) · [Colab Notebook](#colab-online-inference) · [KiraPromilia Wiki](#related-project) · [Disclaimer](#disclaimer)
+[Voice Preview](https://mingxia1.github.io/azur-promilia-voice-models/) · [Model Catalog](#model-catalog) · [Quick Download](#quick-download) · [Local Inference](#local-inference) · [Colab Notebook](#colab-online-inference) · [KiraPromilia Wiki](#related-project) · [Disclaimer](#disclaimer)
 
 </div>
 
 ---
 
-A collection of standalone Chinese (`ZH`) and Japanese (`JA`) **GPT-SoVITS `v2ProPlus`** character voice models for *Azur Promilia* (《蓝色星原：旅谣》), complete with a zero-dependency downloader, local GPU offline inference tool, interactive web audition wall, and self-contained Google Colab notebook.
+A collection of standalone Chinese (`ZH`) and Japanese (`JA`) **GPT-SoVITS `v2ProPlus`** character voice models for *Azur Promilia* (《蓝色星原：旅谣》), complete with a zero-dependency downloader, local GPU offline inference tool, [voice preview page](https://mingxia1.github.io/azur-promilia-voice-models/), and self-contained Google Colab notebook.
 
-> [!TIP]
-> 🎧 **Preview all 24 voice models in your browser**: open the **[Interactive Voice Audition Wall](https://mingxia1.github.io/azur-promilia-voice-models/)**
-> 🌐 **Browse character data, interactive maps, and Kibo rankings**: visit **[KiraPromilia — Azur Promilia Wiki (`promilia.kiraralink.com`)](https://promilia.kiraralink.com/)**
+<a href="https://promilia.kiraralink.com/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/wiki-card-en-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/wiki-card-en-light.svg" />
+    <img src="assets/wiki-card-en-light.svg" width="100%" alt="KiraPromilia · Azur Promilia Wiki (promilia.kiraralink.com)" />
+  </picture>
+</a>
 
 ## Model Catalog
 
