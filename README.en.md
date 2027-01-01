@@ -1,30 +1,34 @@
 <div align="center">
 
-<a href="https://promilia.kiraralink.com/"><img src="assets/logo.png" width="128" height="128" alt="Azur Promilia Voice Models" /></a>
+<a href="https://mingxia1.github.io/azur-promilia-voice-models/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
+    <img src="assets/banner-light.svg" width="100%" alt="Azur Promilia Voice Models" />
+  </picture>
+</a>
 
-# Azur Promilia Voice Models
-
-**Chinese & Japanese Character TTS Voice Models for *Azur Promilia* (`GPT-SoVITS v2ProPlus`)**
+<br/>
 
 [简体中文](README.md) · **English**
 
+[![Online Audition](https://img.shields.io/badge/Voice_Audition-GitHub_Pages-0EA5E9?style=flat-square)](https://mingxia1.github.io/azur-promilia-voice-models/)
 [![KiraPromilia Wiki](https://img.shields.io/badge/KiraPromilia_Wiki-promilia.kiraralink.com-F59E0B?style=flat-square)](https://promilia.kiraralink.com/)
 [![Architecture](https://img.shields.io/badge/GPT--SoVITS-v2ProPlus-3B82F6?style=flat-square)](https://github.com/RVC-Boss/GPT-SoVITS)
-[![Models](https://img.shields.io/badge/Models-24_(12_Characters)-0EA5E9?style=flat-square)](#model-catalog)
-[![Languages](https://img.shields.io/badge/Languages-ZH_%7C_JA-10B981?style=flat-square)](#model-catalog)
+[![Models](https://img.shields.io/badge/Models-24_(12_Characters)-10B981?style=flat-square)](#model-catalog)
 [![Release](https://img.shields.io/badge/Release-v1.0.0-6366F1?style=flat-square)](https://github.com/Mingxia1/azur-promilia-voice-models/releases/tag/v1.0.0)
-[![LTX-2.3](https://img.shields.io/badge/LTX--2.3-IA2V_Ready-8B5CF6?style=flat-square)](#local-inference)
 
-[Model Catalog](#model-catalog) · [Quick Download](#quick-download) · [Local Inference](#local-inference) · [Colab Notebook](#colab-online-inference) · [Usage Guide](#usage-guide) · [KiraPromilia Wiki](#related-project) · [Disclaimer](#disclaimer)
+[Voice Audition](https://mingxia1.github.io/azur-promilia-voice-models/) · [Model Catalog](#model-catalog) · [Quick Download](#quick-download) · [Local Inference](#local-inference) · [Colab Notebook](#colab-online-inference) · [KiraPromilia Wiki](#related-project) · [Disclaimer](#disclaimer)
 
 </div>
 
 ---
 
-A collection of standalone Chinese (`ZH`) and Japanese (`JA`) **GPT-SoVITS `v2ProPlus`** character voice models for *Azur Promilia* (《蓝色星原：旅谣》), bundled with a zero-dependency downloader, local GPU offline inference script, LTX-2.3 audio-video frame alignment, and a self-contained Google Colab workspace.
+A collection of standalone Chinese (`ZH`) and Japanese (`JA`) **GPT-SoVITS `v2ProPlus`** character voice models for *Azur Promilia* (《蓝色星原：旅谣》), complete with a zero-dependency downloader, local GPU offline inference tool, interactive web audition wall, and self-contained Google Colab notebook.
 
 > [!TIP]
-> Looking for character profiles, interactive maps, Kibo work rankings, equipment, and story archives? Visit our companion wiki: **[KiraPromilia — Azur Promilia Wiki (`promilia.kiraralink.com`)](https://promilia.kiraralink.com/)**
+> 🎧 **Preview all 24 voice models in your browser**: open the **[Interactive Voice Audition Wall](https://mingxia1.github.io/azur-promilia-voice-models/)**
+> 🌐 **Browse character data, interactive maps, and Kibo rankings**: visit **[KiraPromilia — Azur Promilia Wiki (`promilia.kiraralink.com`)](https://promilia.kiraralink.com/)**
 
 ## Model Catalog
 
@@ -47,7 +51,7 @@ Includes **12 characters × separate Chinese & Japanese models (24 bundles total
 
 ## Quick Download
 
-Use the built-in downloader [`scripts/download_model.py`](scripts/download_model.py) (Python 3.9+ standard library only; automatically verifies SHA-256 checksums and extracts each bundle):
+Use the built-in downloader [`scripts/download_model.py`](scripts/download_model.py) (Python 3.9+ standard library only; verifies SHA-256 checksums and extracts each archive automatically):
 
 ```bash
 git clone https://github.com/Mingxia1/azur-promilia-voice-models.git
@@ -68,26 +72,14 @@ python scripts/download_model.py --all
 
 ## Local Inference
 
-Prerequisite: clone [RVC-Boss/GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS) and set up its inference Python environment (RTX 50-series GPUs require PyTorch CUDA 12.8). On first run, [`scripts/local_infer.py`](scripts/local_infer.py) automatically downloads the shared public inference encoders (`chinese-roberta-wwm-ext-large`, `chinese-hubert-base`, `ERes2NetV2`, and `G2PWModel`).
+Prerequisite: clone [RVC-Boss/GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS) and set up its inference Python environment (RTX 50-series GPUs require PyTorch CUDA 12.8). On first run, [`scripts/local_infer.py`](scripts/local_infer.py) automatically downloads the shared public encoders (`chinese-roberta-wwm-ext-large`, `chinese-hubert-base`, `ERes2NetV2`, and `G2PWModel`).
 
 ```bash
 # Point to your local GPT-SoVITS directory
 export GPTSOVITS_DIR=/path/to/GPT-SoVITS
 # Windows PowerShell: $env:GPTSOVITS_DIR = "D:\codes\GPT-SoVITS"
 
-# Synthesize a single voice line
-python scripts/local_infer.py \
-  --model 101010_tushanxiaoyu_ja \
-  --lang ja \
-  --text "おはようございます、今日も一緒に新しい冒険へ出かけましょうね。" \
-  --out outputs/xiaoyu_demo.wav
-```
-
-### LTX-2.3 Audio-Video Alignment
-
-Pass `--ltx23-fps 24` (or `25`) to automatically pad natural lead/tail silence, snap duration to the **LTX-2.3 `8n + 1` frame grid**, and export a 48 kHz stereo PCM16 WAV ready for ComfyUI LTX-2.3 Image-Audio-to-Video (IA2V) workflows:
-
-```bash
+# Synthesize a single voice line (add --ltx23-fps 24 to export LTX-2.3 8n+1 frame-aligned 48 kHz WAV)
 python scripts/local_infer.py \
   --model 101010_tushanxiaoyu_ja \
   --lang ja \
@@ -96,15 +88,8 @@ python scripts/local_infer.py \
   --ltx23-fps 24
 ```
 
-## Colab Online Inference
-
-No local GPU? Upload [`notebooks/AzurPromilia_Voice_Studio_Colab.ipynb`](notebooks/AzurPromilia_Voice_Studio_Colab.ipynb) to Google Colab (works on T4, L4, or A100) for isolated environment setup, batch line synthesis, interactive WebUI auditioning, and LTX-2.3 audio export.
-
-## Usage Guide
-
-### Package Structure
-
-Each `.zip` archive unpacks into a self-contained model directory:
+<details>
+<summary><b>Package Structure &amp; Common Inference Options</b></summary>
 
 ```text
 <model_name>/
@@ -117,10 +102,15 @@ Each `.zip` archive unpacks into a self-contained model directory:
 └── model_info.json                     # Model configuration & metadata
 ```
 
-### Common Inference Options
-
 - **Controlling tone & emotion**: `ref.wav` and `ref.txt` guide the speaking pace, pauses, and emotional delivery of each utterance. To synthesize a different mood, pass a 4–8 second dry clip of the same character via `--ref-wav` and `--ref-txt` — no retraining required.
 - **Text splitting**: Defaults to `--split cut0` (single-pass sentence input). For long paragraphs or cross-lingual long lines, use `--split cut3` (split on sentence periods).
+- **LTX-2.3 Audio-Video Alignment**: Passing `--ltx23-fps 24` (or `25`) pads natural lead/tail silence, snaps duration to the LTX-2.3 `8n + 1` frame grid, and exports a 48 kHz stereo PCM16 WAV ready for ComfyUI LTX-2.3 IA2V workflows.
+
+</details>
+
+## Colab Online Inference
+
+No local GPU? Upload [`notebooks/AzurPromilia_Voice_Studio_Colab.ipynb`](notebooks/AzurPromilia_Voice_Studio_Colab.ipynb) to Google Colab (works on T4, L4, or A100) for isolated environment setup, batch line synthesis, interactive WebUI auditioning, and LTX-2.3 audio export.
 
 ## Related Project
 

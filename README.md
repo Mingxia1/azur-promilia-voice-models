@@ -1,34 +1,38 @@
 <div align="center">
 
-<a href="https://promilia.kiraralink.com/"><img src="assets/logo.png" width="128" height="128" alt="Azur Promilia Voice Models" /></a>
+<a href="https://mingxia1.github.io/azur-promilia-voice-models/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
+    <img src="assets/banner-light.svg" width="100%" alt="Azur Promilia Voice Models" />
+  </picture>
+</a>
 
-# Azur Promilia Voice Models
-
-**《蓝色星原：旅谣》角色中 / 日语音合成模型库**
+<br/>
 
 **简体中文** · [English](README.en.md)
 
+[![Online Audition](https://img.shields.io/badge/在线试听墙-GitHub_Pages-0EA5E9?style=flat-square)](https://mingxia1.github.io/azur-promilia-voice-models/)
 [![KiraPromilia Wiki](https://img.shields.io/badge/KiraPromilia_Wiki-promilia.kiraralink.com-F59E0B?style=flat-square)](https://promilia.kiraralink.com/)
 [![Architecture](https://img.shields.io/badge/GPT--SoVITS-v2ProPlus-3B82F6?style=flat-square)](https://github.com/RVC-Boss/GPT-SoVITS)
-[![Models](https://img.shields.io/badge/Models-24_(12_Characters)-0EA5E9?style=flat-square)](#模型列表)
-[![Languages](https://img.shields.io/badge/Languages-ZH_%7C_JA-10B981?style=flat-square)](#模型列表)
+[![Models](https://img.shields.io/badge/Models-24_(12_Characters)-10B981?style=flat-square)](#模型列表)
 [![Release](https://img.shields.io/badge/Release-v1.0.0-6366F1?style=flat-square)](https://github.com/Mingxia1/azur-promilia-voice-models/releases/tag/v1.0.0)
-[![LTX-2.3](https://img.shields.io/badge/LTX--2.3-IA2V_Ready-8B5CF6?style=flat-square)](#本地推理)
 
-[模型列表](#模型列表) · [快速下载](#快速下载) · [本地推理](#本地推理) · [Colab 在线推理](#colab-在线推理) · [使用说明](#使用说明) · [星原旅谣百科](#相关项目) · [免责声明](#免责声明)
+[在线试听墙](https://mingxia1.github.io/azur-promilia-voice-models/) · [模型列表](#模型列表) · [快速下载](#快速下载) · [本地推理](#本地推理) · [Colab 推理](#colab-在线推理) · [星原旅谣百科](#相关项目) · [免责声明](#免责声明)
 
 </div>
 
 ---
 
-本仓库收录《蓝色星原：旅谣》（Azur Promilia）角色基于 **GPT-SoVITS `v2ProPlus`** 的独立中文（`ZH`）与日文（`JA`）语音合成模型，以及配套的下载脚本、本地离线推理工具与 Google Colab 在线工作台。
+本仓库收录《蓝色星原：旅谣》（Azur Promilia）角色基于 **GPT-SoVITS `v2ProPlus`** 的独立中文（`ZH`）与日文（`JA`）语音合成模型，以及配套下载脚本、本地离线推理工具、在线试听页与 Google Colab 工作台。
 
 > [!TIP]
-> 查阅角色图鉴、交互动态大地图、奇波与打工排行、装备灵子及主支线剧情，欢迎访问配套玩家百科：**[KiraPromilia · 星原旅谣百科（promilia.kiraralink.com）](https://promilia.kiraralink.com/)**
+> 🎧 **在线点播全部 24 个模型的样音**：访问 **[角色语音在线试听墙](https://mingxia1.github.io/azur-promilia-voice-models/)**
+> 🌐 **查阅角色图鉴、交互动态大地图与奇波数据**：访问配套玩家百科 **[KiraPromilia · 星原旅谣百科（promilia.kiraralink.com）](https://promilia.kiraralink.com/)**
 
 ## 模型列表
 
-共包含 **12 位角色 × 中 / 日独立模型（24 个模型包）**，权重附件统一托管于 [Releases `v1.0.0`](https://github.com/Mingxia1/azur-promilia-voice-models/releases/tag/v1.0.0)，完整索引与校验信息见 [`catalog.json`](catalog.json) 与 [`SHA256SUMS.txt`](https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/SHA256SUMS.txt)。
+共包含 **12 位角色 × 中 / 日独立模型（24 个模型包）**，权重附件托管于 [Releases `v1.0.0`](https://github.com/Mingxia1/azur-promilia-voice-models/releases/tag/v1.0.0)，完整索引与校验信息见 [`catalog.json`](catalog.json) 与 [`SHA256SUMS.txt`](https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/SHA256SUMS.txt)。
 
 | 头像 | 角色 | 中文模型 (`ZH`) | 日文模型 (`JA`) |
 | :---: | :--- | :--- | :--- |
@@ -47,7 +51,7 @@
 
 ## 快速下载
 
-使用仓库内置下载脚本 [`scripts/download_model.py`](scripts/download_model.py)（仅依赖 Python 3.9+ 标准库，自动完成 SHA-256 校验与解压）：
+使用内置下载脚本 [`scripts/download_model.py`](scripts/download_model.py)（仅依赖 Python 3.9+ 标准库，自动完成 SHA-256 校验与解压）：
 
 ```bash
 git clone https://github.com/Mingxia1/azur-promilia-voice-models.git
@@ -75,19 +79,7 @@ python scripts/download_model.py --all
 export GPTSOVITS_DIR=/path/to/GPT-SoVITS
 # Windows PowerShell: $env:GPTSOVITS_DIR = "D:\codes\GPT-SoVITS"
 
-# 生成单条角色台词
-python scripts/local_infer.py \
-  --model 101010_tushanxiaoyu_zh \
-  --lang zh \
-  --text "早上好呀，今天的风很温柔，我们一起出发吧。" \
-  --out outputs/xiaoyu_demo.wav
-```
-
-### LTX-2.3 音画对齐导出
-
-附加 `--ltx23-fps 24`（或 `25`）参数时，脚本会在输出原音的同时，自动补足自然起止留白并按 **LTX-2.3 `8n + 1` 帧规则**导出 48kHz 立体声 PCM16 WAV，可直接接入 ComfyUI LTX-2.3 IA2V（图+音频驱动视频）工作流：
-
-```bash
+# 生成单条角色台词（附加 --ltx23-fps 24 可同步导出对齐 LTX-2.3 8n+1 帧的 48kHz 音轨）
 python scripts/local_infer.py \
   --model 101010_tushanxiaoyu_zh \
   --lang zh \
@@ -96,15 +88,8 @@ python scripts/local_infer.py \
   --ltx23-fps 24
 ```
 
-## Colab 在线推理
-
-若本地无独立 GPU，可将 [`notebooks/AzurPromilia_Voice_Studio_Colab.ipynb`](notebooks/AzurPromilia_Voice_Studio_Colab.ipynb) 上传至 Google Colab（T4 / L4 / A100 均可），提供隔离语音环境、批量台词合成、WebUI 试音以及 LTX-2.3 音轨导出功能。
-
-## 使用说明
-
-### 模型包目录结构
-
-每个 `.zip` 模型包解压后包含以下文件：
+<details>
+<summary><b>展开查看模型包目录结构与常用推理参数</b></summary>
 
 ```text
 <model_name>/
@@ -117,10 +102,15 @@ python scripts/local_infer.py \
 └── model_info.json                     # 模型配置与元数据
 ```
 
-### 常用推理参数
-
 - **切换语气与情感**：`ref.wav` 与 `ref.txt` 用于控制单次合成的语速、停顿与情绪风格。如需不同情绪表达，可通过 `--ref-wav` 与 `--ref-txt` 临时指定该角色的 4–8 秒干声片段，无需重新训练模型。
 - **切分方式**：默认使用 `--split cut0`（整句输入）；长段落或跨语种长句可使用 `--split cut3`（按句号切分）。
+- **LTX-2.3 对齐导出**：指定 `--ltx23-fps 24`（或 `25`）时，会自动补足自然起止留白并按 LTX-2.3 `8n + 1` 帧规则导出 48kHz 立体声 PCM16 WAV，可直接接入 ComfyUI LTX-2.3 IA2V 工作流。
+
+</details>
+
+## Colab 在线推理
+
+若本地无独立 GPU，可将 [`notebooks/AzurPromilia_Voice_Studio_Colab.ipynb`](notebooks/AzurPromilia_Voice_Studio_Colab.ipynb) 上传至 Google Colab（T4 / L4 / A100 均可），提供隔离语音环境、批量台词合成、WebUI 试音以及 LTX-2.3 音轨导出功能。
 
 ## 相关项目
 

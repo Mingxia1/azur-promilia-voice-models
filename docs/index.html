@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      var s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch (e) {}
+  </script>
+  <title>Azur Promilia Voice Models · 角色语音在线试听</title>
+  <meta name="description" content="《蓝色星原：旅谣》GPT-SoVITS v2ProPlus 角色中/日语音模型在线试听与下载墙。" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      /* Light palette: luminous sky & parchment */
+      --bg-light: #f4f8fc;
+      --bg-elev-light: #ffffff;
+      --bg-subtle-light: #eaf2fb;
+      --bg-hover-light: #e0ecfa;
+      --border-light: rgba(15, 23, 42, 0.10);
+      --border-strong-light: rgba(2, 132, 199, 0.34);
+      --text-light: #0f172a;
+      --muted-light: #475569;
+      --brand-light: #0284c7;
+      --brand-soft-light: rgba(2, 132, 199, 0.10);
+      --gold-light: #b45309;
+      --gold-soft-light: rgba(245, 158, 11, 0.13);
+      --player-bg-light: rgba(255, 255, 255, 0.92);
+
+      /* Dark palette: deep starlit navy */
+      --bg-dark: #09101f;
+      --bg-elev-dark: #111b31;
+      --bg-subtle-dark: #162340;
+      --bg-hover-dark: #1d2e52;
+      --border-dark: rgba(148, 163, 184, 0.16);
+      --border-strong-dark: rgba(56, 189, 248, 0.44);
+      --text-dark: #f1f5f9;
+      --muted-dark: #94a3b8;
+      --brand-dark: #38bdf8;
+      --brand-soft-dark: rgba(56, 189, 248, 0.14);
+      --gold-dark: #fbbf24;
+      --gold-soft-dark: rgba(251, 191, 36, 0.14);
+      --player-bg-dark: rgba(15, 24, 45, 0.94);
+
+      /* Fallback tokens (before light-dark) */
+      --bg: var(--bg-light);
+      --bg-elev: var(--bg-elev-light);
+      --bg-subtle: var(--bg-subtle-light);
+      --bg-hover: var(--bg-hover-light);
+      --border: var(--border-light);
+      --border-strong: var(--border-strong-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --brand: var(--brand-light);
+      --brand-soft: var(--brand-soft-light);
+      --gold: var(--gold-light);
+      --gold-soft: var(--gold-soft-light);
+      --player-bg: var(--player-bg-light);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --bg-elev: var(--bg-elev-dark);
+        --bg-subtle: var(--bg-subtle-dark);
+        --bg-hover: var(--bg-hover-dark);
+        --border: var(--border-dark);
+        --border-strong: var(--border-strong-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --brand: var(--brand-dark);
+        --brand-soft: var(--brand-soft-dark);
+        --gold: var(--gold-dark);
+        --gold-soft: var(--gold-soft-dark);
+        --player-bg: var(--player-bg-dark);
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --bg-elev: light-dark(var(--bg-elev-light), var(--bg-elev-dark));
+        --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+        --bg-hover: light-dark(var(--bg-hover-light), var(--bg-hover-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --brand: light-dark(var(--brand-light), var(--brand-dark));
+        --brand-soft: light-dark(var(--brand-soft-light), var(--brand-soft-dark));
+        --gold: light-dark(var(--gold-light), var(--gold-dark));
+        --gold-soft: light-dark(var(--gold-soft-light), var(--gold-soft-dark));
+        --player-bg: light-dark(var(--player-bg-light), var(--player-bg-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      accent-color: var(--brand);
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 420px at 12% -5%, var(--brand-soft), transparent 65%),
+        radial-gradient(760px 380px at 90% 0%, var(--gold-soft), transparent 62%),
+        var(--bg);
+      padding-bottom: 104px;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      background: var(--brand);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    :where(a:any-link, button, input):focus-visible {
+      outline: 2.5px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    /* Top header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--player-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: block;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-link, .btn-ctrl {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-link:hover, .btn-ctrl:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+    .btn-wiki {
+      background: var(--gold-soft);
+      border-color: color-mix(in srgb, var(--gold) 35%, transparent);
+      color: var(--gold);
+    }
+    .btn-wiki:hover {
+      background: color-mix(in srgb, var(--gold) 20%, transparent);
+      border-color: var(--gold);
+    }
+
+    /* Theme icon visibility without JS drift */
+    .icon-sun, .icon-moon { width: 16px; height: 16px; display: none; }
+    .icon-moon { display: inline-block; }
+    @media (prefers-color-scheme: dark) {
+      .icon-moon { display: none; }
+      .icon-sun { display: inline-block; }
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .icon-moon { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .icon-sun { display: inline-block; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .icon-sun { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .icon-moon { display: inline-block; }
+
+    /* Main container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 20px 28px;
+    }
+
+    /* Filter bar (fixed height -> zero layout shift) */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 3px;
+    }
+    .segmented button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      min-height: 32px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .segmented button[aria-pressed="true"] {
+      background: var(--bg-elev);
+      color: var(--brand);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .transcript-hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .transcript-hint code {
+      font-family: inherit;
+      color: var(--text);
+      background: var(--bg-subtle);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* Character grid: crisp structured tiles, fixed row alignment */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(336px, 1fr));
+      gap: 14px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .char-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.16s ease;
+    }
+    .char-item.is-playing {
+      border-color: var(--brand);
+    }
+    .char-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .char-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .char-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .char-name {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .char-sub {
+      margin: 2px 0 0;
+      font-size: 0.80rem;
+      color: var(--muted);
+    }
+
+    .model-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .model-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+    }
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 2px 4px;
+      min-height: 32px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.87rem;
+      font-weight: 600;
+      border-radius: 7px;
+      min-width: 0;
+    }
+    .play-btn:hover {
+      color: var(--brand);
+    }
+    .play-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--brand);
+    }
+    .play-btn[aria-pressed="true"] .play-circle {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+    .play-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .play-dur {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      margin-left: auto;
+      padding-left: 6px;
+    }
+
+    .dl-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .dl-link:hover {
+      color: var(--brand);
+      border-color: var(--border-strong);
+    }
+
+    /* Mini equalizer bars when playing */
+    .eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .eq span {
+      width: 2.5px;
+      background: currentColor;
+      border-radius: 2px;
+      animation: eqbar 0.75s ease-in-out infinite alternate;
+    }
+    .eq span:nth-child(2) { animation-delay: 0.2s; }
+    .eq span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes eqbar {
+      from { height: 3px; }
+      to { height: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .eq span { animation: none; height: 8px; }
+    }
+
+    /* Docked bottom audio bar (fixed height) */
+    .dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--player-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+    }
+    .dock-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: grid;
+      grid-template-columns: auto minmax(140px, 240px) 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+    .dock-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      object-fit: contain;
+    }
+    .dock-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dock-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dock-audio {
+      width: 100%;
+      height: 36px;
+    }
+    .dock-dl {
+      min-height: 34px;
+      padding: 0 12px;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding: 16px 20px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 720px) {
+      .dock-inner {
+        grid-template-columns: auto 1fr;
+        row-gap: 8px;
+      }
+      .dock-audio { grid-column: 1 / -1; }
+      .dock-dl { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://github.com/Mingxia1/azur-promilia-voice-models" target="_blank" rel="noopener">
+        <img src="assets/logo.png" alt="Azur Promilia Voice Models" />
+        <h1>Azur Promilia Voice Models</h1>
+      </a>
+      <nav class="nav-actions" aria-label="Primary">
+        <a class="btn-link btn-wiki" href="https://promilia.kiraralink.com/" target="_blank" rel="noopener">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
+          <span data-i18n="wikiBtn">KiraPromilia 百科</span>
+        </a>
+        <a class="btn-link" href="https://github.com/Mingxia1/azur-promilia-voice-models/releases/tag/v1.0.0" target="_blank" rel="noopener">
+          <span>GitHub Releases</span>
+        </a>
+        <button type="button" class="btn-ctrl" id="lang-toggle" aria-label="Switch language">EN</button>
+        <button type="button" class="btn-ctrl" id="theme-toggle" aria-label="Toggle color theme">
+          <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span class="visually-hidden" data-i18n="themeLabel">切换深浅模式</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div class="toolbar">
+      <div class="segmented" role="group" aria-label="Sample language">
+        <button type="button" data-mode="native" aria-pressed="true" data-i18n="modeNative">母语样音</button>
+        <button type="button" data-mode="cross" aria-pressed="false" data-i18n="modeCross">跨语种样音</button>
+      </div>
+      <div class="transcript-hint">
+        <span data-i18n="lineLabel">试听台词：</span>
+        <code id="line-preview">早上好呀，今天的风很温柔，我们一起出发吧。</code>
+      </div>
+    </div>
+
+    <ul class="grid" id="char-grid" role="list"></ul>
+
+    <footer>
+      <span>GPT-SoVITS v2ProPlus · <a href="https://github.com/Mingxia1/azur-promilia-voice-models" target="_blank" rel="noopener">Mingxia1/azur-promilia-voice-models</a></span>
+      <span><span data-i18n="footerWiki">更多角色与地图资料：</span><a href="https://promilia.kiraralink.com/" target="_blank" rel="noopener">promilia.kiraralink.com</a></span>
+    </footer>
+  </main>
+
+  <aside class="dock" aria-label="Audio player">
+    <div class="dock-inner">
+      <img class="dock-avatar" id="dock-avatar" src="assets/logo.png" alt="" />
+      <div>
+        <div class="dock-title" id="dock-title" data-i18n="dockIdle">点击任意角色试听样音</div>
+        <div class="dock-sub" id="dock-sub">GPT-SoVITS v2ProPlus · ZH / JA</div>
+      </div>
+      <audio class="dock-audio" id="audio-player" controls preload="none"></audio>
+      <a class="btn-link dock-dl" id="dock-dl" href="https://github.com/Mingxia1/azur-promilia-voice-models/releases/tag/v1.0.0" target="_blank" rel="noopener" data-i18n="downloadZip">下载模型</a>
+    </div>
+  </aside>
+
+  <script>
+    const CHARACTERS = [{"id": "101008", "nameZh": "佩佩", "nameEn": "Peipei", "avatar": "assets/avatars/101008.webp", "zh": {"folder": "101008_peipei_zh", "mb": 313.9, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101008_peipei_zh.zip", "sampleZh": "samples/101008_peipei_zh_sample_zh.mp3", "sampleJa": "samples/101008_peipei_zh_sample_ja.mp3", "durZh": 4.94, "durJa": 6.02}, "ja": {"folder": "101008_peipei_ja", "mb": 313.9, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101008_peipei_ja.zip", "sampleJa": "samples/101008_peipei_ja_sample_ja.mp3", "sampleZh": "samples/101008_peipei_ja_sample_zh.mp3", "durJa": 5.98, "durZh": 5.24}}, {"id": "101010", "nameZh": "涂山小玉", "nameEn": "Tushan Xiaoyu", "avatar": "assets/avatars/101010.webp", "zh": {"folder": "101010_tushanxiaoyu_zh", "mb": 313.8, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101010_tushanxiaoyu_zh.zip", "sampleZh": "samples/101010_tushanxiaoyu_zh_sample_zh.mp3", "sampleJa": "samples/101010_tushanxiaoyu_zh_sample_ja.mp3", "durZh": 5.06, "durJa": 5.24}, "ja": {"folder": "101010_tushanxiaoyu_ja", "mb": 313.9, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101010_tushanxiaoyu_ja.zip", "sampleJa": "samples/101010_tushanxiaoyu_ja_sample_ja.mp3", "sampleZh": "samples/101010_tushanxiaoyu_ja_sample_zh.mp3", "durJa": 5.18, "durZh": 5.26}}, {"id": "101014", "nameZh": "兰香子", "nameEn": "Lan Xiangzi", "avatar": "assets/avatars/101014.webp", "zh": {"folder": "101014_lan_xiangzi_zh", "mb": 314.2, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101014_lan_xiangzi_zh.zip", "sampleZh": "samples/101014_lan_xiangzi_zh_sample_zh.mp3", "sampleJa": "samples/101014_lan_xiangzi_zh_sample_ja.mp3", "durZh": 7.9, "durJa": 9.0}, "ja": {"folder": "101014_lan_xiangzi_ja", "mb": 313.8, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101014_lan_xiangzi_ja.zip", "sampleJa": "samples/101014_lan_xiangzi_ja_sample_ja.mp3", "sampleZh": "samples/101014_lan_xiangzi_ja_sample_zh.mp3", "durJa": 6.3, "durZh": 5.14}}, {"id": "103002", "nameZh": "红宝石", "nameEn": "Ruby", "avatar": "assets/avatars/103002.webp", "zh": {"folder": "103002_ruby_zh", "mb": 313.8, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/103002_ruby_zh.zip", "sampleZh": "samples/103002_ruby_zh_sample_zh.mp3", "sampleJa": "samples/103002_ruby_zh_sample_ja.mp3", "durZh": 4.22, "durJa": 5.38}, "ja": {"folder": "103002_ruby_ja", "mb": 313.9, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/103002_ruby_ja.zip", "sampleJa": "samples/103002_ruby_ja_sample_ja.mp3", "sampleZh": "samples/103002_ruby_ja_sample_zh.mp3", "durJa": 5.78, "durZh": 5.54}}, {"id": "104001", "nameZh": "源千代", "nameEn": "Minamoto Chiyo", "avatar": "assets/avatars/104001.webp", "zh": {"folder": "104001_minamoto_chiyo_zh", "mb": 313.8, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/104001_minamoto_chiyo_zh.zip", "sampleZh": "samples/104001_minamoto_chiyo_zh_sample_zh.mp3", "sampleJa": "samples/104001_minamoto_chiyo_zh_sample_ja.mp3", "durZh": 4.54, "durJa": 5.28}, "ja": {"folder": "104001_minamoto_chiyo_ja", "mb": 313.9, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/104001_minamoto_chiyo_ja.zip", "sampleJa": "samples/104001_minamoto_chiyo_ja_sample_ja.mp3", "sampleZh": "samples/104001_minamoto_chiyo_ja_sample_zh.mp3", "durJa": 5.9, "durZh": 4.78}}, {"id": "107002", "nameZh": "米砂", "nameEn": "Metsa", "avatar": "assets/avatars/107002.webp", "zh": {"folder": "107002_metsa_zh", "mb": 314.0, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/107002_metsa_zh.zip", "sampleZh": "samples/107002_metsa_zh_sample_zh.mp3", "sampleJa": "samples/107002_metsa_zh_sample_ja.mp3", "durZh": 6.66, "durJa": 6.28}, "ja": {"folder": "107002_metsa_ja", "mb": 313.9, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/107002_metsa_ja.zip", "sampleJa": "samples/107002_metsa_ja_sample_ja.mp3", "sampleZh": "samples/107002_metsa_ja_sample_zh.mp3", "durJa": 5.74, "durZh": 4.82}}, {"id": "107003", "nameZh": "阿比", "nameEn": "Abby", "avatar": "assets/avatars/107003.webp", "zh": {"folder": "107003_abby_zh", "mb": 314.0, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/107003_abby_zh.zip", "sampleZh": "samples/107003_abby_zh_sample_zh.mp3", "sampleJa": "samples/107003_abby_zh_sample_ja.mp3", "durZh": 7.06, "durJa": 6.32}, "ja": {"folder": "107003_abby_ja", "mb": 314.1, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/107003_abby_ja.zip", "sampleJa": "samples/107003_abby_ja_sample_ja.mp3", "sampleZh": "samples/107003_abby_ja_sample_zh.mp3", "durJa": 7.98, "durZh": 6.34}}, {"id": "108002", "nameZh": "璐璐卡", "nameEn": "Luruka", "avatar": "assets/avatars/108002.webp", "zh": {"folder": "108002_luruka_zh", "mb": 314.1, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/108002_luruka_zh.zip", "sampleZh": "samples/108002_luruka_zh_sample_zh.mp3", "sampleJa": "samples/108002_luruka_zh_sample_ja.mp3", "durZh": 7.02, "durJa": 6.6}, "ja": {"folder": "108002_luruka_ja", "mb": 313.9, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/108002_luruka_ja.zip", "sampleJa": "samples/108002_luruka_ja_sample_ja.mp3", "sampleZh": "samples/108002_luruka_ja_sample_zh.mp3", "durJa": 6.98, "durZh": 4.9}}, {"id": "109001", "nameZh": "末音", "nameEn": "Morwyn", "avatar": "assets/avatars/109001.webp", "zh": {"folder": "109001_morwyn_zh", "mb": 314.0, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/109001_morwyn_zh.zip", "sampleZh": "samples/109001_morwyn_zh_sample_zh.mp3", "sampleJa": "samples/109001_morwyn_zh_sample_ja.mp3", "durZh": 5.22, "durJa": 8.04}, "ja": {"folder": "109001_morwyn_ja", "mb": 313.8, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/109001_morwyn_ja.zip", "sampleJa": "samples/109001_morwyn_ja_sample_ja.mp3", "sampleZh": "samples/109001_morwyn_ja_sample_zh.mp3", "durJa": 4.82, "durZh": 4.46}}, {"id": "109002", "nameZh": "夏儿", "nameEn": "Shalle", "avatar": "assets/avatars/109002.webp", "zh": {"folder": "109002_shalle_zh", "mb": 313.9, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/109002_shalle_zh.zip", "sampleZh": "samples/109002_shalle_zh_sample_zh.mp3", "sampleJa": "samples/109002_shalle_zh_sample_ja.mp3", "durZh": 5.1, "durJa": 4.92}, "ja": {"folder": "109002_shalle_ja", "mb": 314.0, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/109002_shalle_ja.zip", "sampleJa": "samples/109002_shalle_ja_sample_ja.mp3", "sampleZh": "samples/109002_shalle_ja_sample_zh.mp3", "durJa": 6.54, "durZh": 5.42}}, {"id": "111001", "nameZh": "法兰塔", "nameEn": "Faridah", "avatar": "assets/avatars/111001.webp", "zh": {"folder": "111001_faridah_zh", "mb": 313.9, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/111001_faridah_zh.zip", "sampleZh": "samples/111001_faridah_zh_sample_zh.mp3", "sampleJa": "samples/111001_faridah_zh_sample_ja.mp3", "durZh": 4.98, "durJa": 5.54}, "ja": {"folder": "111001_faridah_ja", "mb": 313.9, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/111001_faridah_ja.zip", "sampleJa": "samples/111001_faridah_ja_sample_ja.mp3", "sampleZh": "samples/111001_faridah_ja_sample_zh.mp3", "durJa": 5.9, "durZh": 5.66}}, {"id": "112001", "nameZh": "姬瑟贝露", "nameEn": "Cathbelle", "avatar": "assets/avatars/112001.webp", "zh": {"folder": "112001_cathbelle_zh", "mb": 313.9, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/112001_cathbelle_zh.zip", "sampleZh": "samples/112001_cathbelle_zh_sample_zh.mp3", "sampleJa": "samples/112001_cathbelle_zh_sample_ja.mp3", "durZh": 4.86, "durJa": 4.98}, "ja": {"folder": "112001_cathbelle_ja", "mb": 314.0, "url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/112001_cathbelle_ja.zip", "sampleJa": "samples/112001_cathbelle_ja_sample_ja.mp3", "sampleZh": "samples/112001_cathbelle_ja_sample_zh.mp3", "durJa": 6.18, "durZh": 6.26}}];
+    const SAMPLE_LINES = {
+      zh: "早上好呀，今天的风很温柔，我们一起出发吧。",
+      ja: "おはようございます、今日も一緒に新しい冒険へ出かけましょうね。"
+    };
+
+    const I18N = {
+      zh: {
+        wikiBtn: "KiraPromilia 百科",
+        themeLabel: "切换深浅模式",
+        modeNative: "母语样音",
+        modeCross: "跨语种样音",
+        lineLabel: "试听台词：",
+        zhNative: "中文模型 · 中配",
+        jaNative: "日文模型 · 日配",
+        zhCross: "中文模型 · 跨日配",
+        jaCross: "日文模型 · 跨中配",
+        downloadZip: "下载模型",
+        dockIdle: "点击任意角色试听样音",
+        footerWiki: "更多角色与地图资料：",
+        toggleLang: "EN"
+      },
+      en: {
+        wikiBtn: "KiraPromilia Wiki",
+        themeLabel: "Toggle color scheme",
+        modeNative: "Native Samples",
+        modeCross: "Cross-Lingual",
+        lineLabel: "Sample line:",
+        zhNative: "ZH Model · Chinese",
+        jaNative: "JA Model · Japanese",
+        zhCross: "ZH Model · Cross-JA",
+        jaCross: "JA Model · Cross-ZH",
+        downloadZip: "Download ZIP",
+        dockIdle: "Select any character to preview",
+        footerWiki: "Explore characters & maps:",
+        toggleLang: "中文"
+      }
+    };
+
+    let uiLang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+    let sampleMode = "native";
+    let activeKey = "";
+
+    const gridEl = document.getElementById("char-grid");
+    const audioEl = document.getElementById("audio-player");
+    const dockAvatar = document.getElementById("dock-avatar");
+    const dockTitle = document.getElementById("dock-title");
+    const dockSub = document.getElementById("dock-sub");
+    const dockDl = document.getElementById("dock-dl");
+    const linePreview = document.getElementById("line-preview");
+    const langBtn = document.getElementById("lang-toggle");
+    const themeBtn = document.getElementById("theme-toggle");
+
+    const playSvg = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+    const eqSvg = '<span class="eq" aria-hidden="true"><span></span><span></span><span></span></span>';
+    const dlSvg = '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+
+    function applyI18n() {
+      const t = I18N[uiLang];
+      document.documentElement.lang = uiLang === "zh" ? "zh-CN" : "en";
+      langBtn.textContent = t.toggleLang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (t[key]) el.textContent = t[key];
+      });
+      linePreview.textContent = uiLang === "zh" ? SAMPLE_LINES.zh : SAMPLE_LINES.ja;
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const t = I18N[uiLang];
+      gridEl.innerHTML = CHARACTERS.map((c) => {
+        const primary = uiLang === "zh" ? c.nameZh : c.nameEn;
+        const secondary = uiLang === "zh" ? `${c.nameEn} · ${c.id}` : `${c.nameZh} · ${c.id}`;
+
+        const zhSrc = sampleMode === "native" ? c.zh.sampleZh : c.zh.sampleJa;
+        const zhDur = sampleMode === "native" ? c.zh.durZh : c.zh.durJa;
+        const zhLbl = sampleMode === "native" ? t.zhNative : t.zhCross;
+        const zhSpokenLang = sampleMode === "native" ? "zh" : "ja";
+        const zhKey = `${c.id}-zh-${sampleMode}`;
+
+        const jaSrc = sampleMode === "native" ? c.ja.sampleJa : c.ja.sampleZh;
+        const jaDur = sampleMode === "native" ? c.ja.durJa : c.ja.durZh;
+        const jaLbl = sampleMode === "native" ? t.jaNative : t.jaCross;
+        const jaSpokenLang = sampleMode === "native" ? "ja" : "zh";
+        const jaKey = `${c.id}-ja-${sampleMode}`;
+
+        const cardPlaying = activeKey === zhKey || activeKey === jaKey;
+
+        return `
+          <li class="char-item${cardPlaying ? " is-playing" : ""}">
+            <div class="char-head">
+              <img class="char-avatar" src="${c.avatar}" width="58" height="58" loading="lazy" alt="${primary}" />
+              <div class="char-meta">
+                <h2 class="char-name">${primary}</h2>
+                <p class="char-sub">${secondary}</p>
+              </div>
+            </div>
+            <div class="model-rows">
+              <div class="model-row">
+                <button type="button" class="play-btn" data-key="${zhKey}" data-src="${zhSrc}" data-name="${primary}" data-label="${zhLbl}" data-avatar="${c.avatar}" data-url="${c.zh.url}" data-lang="${zhSpokenLang}" aria-pressed="${activeKey === zhKey}">
+                  <span class="play-circle">${activeKey === zhKey && !audioEl.paused ? eqSvg : playSvg}</span>
+                  <span class="play-label">${zhLbl}</span>
+                  <span class="play-dur">${zhDur.toFixed(1)}s</span>
+                </button>
+                <a class="dl-link" href="${c.zh.url}" aria-label="Download ${primary} ZH ZIP">${dlSvg}<span>${c.zh.mb} MB</span></a>
+              </div>
+              <div class="model-row">
+                <button type="button" class="play-btn" data-key="${jaKey}" data-src="${jaSrc}" data-name="${primary}" data-label="${jaLbl}" data-avatar="${c.avatar}" data-url="${c.ja.url}" data-lang="${jaSpokenLang}" aria-pressed="${activeKey === jaKey}">
+                  <span class="play-circle">${activeKey === jaKey && !audioEl.paused ? eqSvg : playSvg}</span>
+                  <span class="play-label">${jaLbl}</span>
+                  <span class="play-dur">${jaDur.toFixed(1)}s</span>
+                </button>
+                <a class="dl-link" href="${c.ja.url}" aria-label="Download ${primary} JA ZIP">${dlSvg}<span>${c.ja.mb} MB</span></a>
+              </div>
+            </div>
+          </li>
+        `;
+      }).join("");
+    }
+
+    gridEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".play-btn");
+      if (!btn) return;
+      const key = btn.dataset.key;
+      if (activeKey === key && !audioEl.paused) {
+        audioEl.pause();
+        renderGrid();
+        return;
+      }
+      activeKey = key;
+      dockAvatar.src = btn.dataset.avatar;
+      dockAvatar.alt = btn.dataset.name;
+      dockTitle.textContent = `${btn.dataset.name} · ${btn.dataset.label}`;
+      dockSub.textContent = SAMPLE_LINES[btn.dataset.lang] || "";
+      dockDl.href = btn.dataset.url;
+      linePreview.textContent = SAMPLE_LINES[btn.dataset.lang] || linePreview.textContent;
+      audioEl.src = btn.dataset.src;
+      audioEl.play().catch(() => {});
+      renderGrid();
+    });
+
+    audioEl.addEventListener("play", renderGrid);
+    audioEl.addEventListener("pause", renderGrid);
+    audioEl.addEventListener("ended", () => {
+      activeKey = "";
+      renderGrid();
+    });
+
+    document.querySelectorAll(".segmented button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sampleMode = btn.dataset.mode;
+        document.querySelectorAll(".segmented button").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        renderGrid();
+      });
+    });
+
+    langBtn.addEventListener("click", () => {
+      uiLang = uiLang === "zh" ? "en" : "zh";
+      applyI18n();
+    });
+
+    // Two-state system-aware color-scheme toggle (per Modern Web Guidance)
+    function getSystemScheme() {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    function applyMetaScheme(val) {
+      document.querySelector('meta[name="color-scheme"]').content = val || "light dark";
+    }
+    themeBtn.addEventListener("click", () => {
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      const stored = (meta.content === "light" || meta.content === "dark") ? meta.content : null;
+      const current = stored || getSystemScheme();
+      const target = current === "dark" ? "light" : "dark";
+      const sys = getSystemScheme();
+      try {
+        if (target === sys) {
+          localStorage.removeItem("color-scheme");
+          applyMetaScheme("light dark");
+        } else {
+          localStorage.setItem("color-scheme", target);
+          applyMetaScheme(target);
+        }
+      } catch (e) {
+        applyMetaScheme(target);
+      }
+    });
+    window.addEventListener("storage", (e) => {
+      if (e.key === "color-scheme") {
+        applyMetaScheme(e.newValue || "light dark");
+      }
+    });
+
+    applyI18n();
+  </script>
+</body>
+</html>
