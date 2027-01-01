@@ -1,24 +1,30 @@
 <div align="center">
 
-<img src="assets/logo.png" width="128" height="128" alt="Azur Promilia Voice Models" />
+<a href="https://promilia.kiraralink.com/"><img src="assets/logo.png" width="128" height="128" alt="Azur Promilia Voice Models" /></a>
 
 # Azur Promilia Voice Models
 
 **《蓝色星原：旅谣》角色中 / 日语音合成模型库**
 
+**简体中文** · [English](README.en.md)
+
+[![KiraPromilia Wiki](https://img.shields.io/badge/KiraPromilia_Wiki-promilia.kiraralink.com-F59E0B?style=flat-square)](https://promilia.kiraralink.com/)
 [![Architecture](https://img.shields.io/badge/GPT--SoVITS-v2ProPlus-3B82F6?style=flat-square)](https://github.com/RVC-Boss/GPT-SoVITS)
 [![Models](https://img.shields.io/badge/Models-24_(12_Characters)-0EA5E9?style=flat-square)](#模型列表)
 [![Languages](https://img.shields.io/badge/Languages-ZH_%7C_JA-10B981?style=flat-square)](#模型列表)
 [![Release](https://img.shields.io/badge/Release-v1.0.0-6366F1?style=flat-square)](https://github.com/Mingxia1/azur-promilia-voice-models/releases/tag/v1.0.0)
 [![LTX-2.3](https://img.shields.io/badge/LTX--2.3-IA2V_Ready-8B5CF6?style=flat-square)](#本地推理)
 
-[模型列表](#模型列表) · [快速下载](#快速下载) · [本地推理](#本地推理) · [Colab 在线推理](#colab-在线推理) · [使用说明](#使用说明) · [免责声明](#免责声明)
+[模型列表](#模型列表) · [快速下载](#快速下载) · [本地推理](#本地推理) · [Colab 在线推理](#colab-在线推理) · [使用说明](#使用说明) · [星原旅谣百科](#相关项目) · [免责声明](#免责声明)
 
 </div>
 
 ---
 
 本仓库收录《蓝色星原：旅谣》（Azur Promilia）角色基于 **GPT-SoVITS `v2ProPlus`** 的独立中文（`ZH`）与日文（`JA`）语音合成模型，以及配套的下载脚本、本地离线推理工具与 Google Colab 在线工作台。
+
+> [!TIP]
+> 查阅角色图鉴、交互动态大地图、奇波与打工排行、装备灵子及主支线剧情，欢迎访问配套玩家百科：**[KiraPromilia · 星原旅谣百科（promilia.kiraralink.com）](https://promilia.kiraralink.com/)**
 
 ## 模型列表
 
@@ -115,6 +121,18 @@ python scripts/local_infer.py \
 
 - **切换语气与情感**：`ref.wav` 与 `ref.txt` 用于控制单次合成的语速、停顿与情绪风格。如需不同情绪表达，可通过 `--ref-wav` 与 `--ref-txt` 临时指定该角色的 4–8 秒干声片段，无需重新训练模型。
 - **切分方式**：默认使用 `--split cut0`（整句输入）；长段落或跨语种长句可使用 `--split cut3`（按句号切分）。
+
+## 相关项目
+
+### [KiraPromilia · 星原旅谣百科](https://promilia.kiraralink.com/)
+
+《蓝色星原：旅谣》（Azur Promilia）中文玩家百科与交互动态大地图站点，持续更新游戏资料与实用工具：
+
+- **[交互大地图](https://promilia.kiraralink.com/map)** — 资源点位、宝箱与区域标注筛选
+- **[角色图鉴](https://promilia.kiraralink.com/heroes)** — 全角色属性、技能倍率、星源与语音资料
+- **[奇波图鉴与打工排行](https://promilia.kiraralink.com/kibos)** — 奇波特性、蛋池刷新概率与家园打工评分排行
+- **[灵子与装备](https://promilia.kiraralink.com/equipment)** / **[道具与家园](https://promilia.kiraralink.com/items)** — 装备词条、灵子与建筑配方速查
+- **[剧情典籍](https://promilia.kiraralink.com/story)** / **[世界档案](https://promilia.kiraralink.com/world)** / **[实用工具](https://promilia.kiraralink.com/tools)** — 主支线剧情阅读、设定档案与伤害/饱腹值计算器
 
 ## 免责声明
 
