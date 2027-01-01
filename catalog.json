@@ -20,7 +20,9 @@
     "sample_zh_dur": 4.94,
     "release_tag": "v1.0.0",
     "asset_name": "101008_peipei_zh.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101008_peipei_zh.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101008_peipei_zh.zip",
+    "zip_mb": 313.92,
+    "sha256": "ee3c2383b4d4d992983d36cd1d38131ac2e2600c51538ba7c7e5e88dccb15aad"
   },
   {
     "id": "101008",
@@ -43,7 +45,9 @@
     "sample_zh_dur": 5.24,
     "release_tag": "v1.0.0",
     "asset_name": "101008_peipei_ja.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101008_peipei_ja.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101008_peipei_ja.zip",
+    "zip_mb": 313.92,
+    "sha256": "d568052ee31352977b350eb8b9984f92f91df07865a577941393286f0ffaaf94"
   },
   {
     "id": "101010",
@@ -66,7 +70,9 @@
     "sample_zh_dur": 5.06,
     "release_tag": "v1.0.0",
     "asset_name": "101010_tushanxiaoyu_zh.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101010_tushanxiaoyu_zh.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101010_tushanxiaoyu_zh.zip",
+    "zip_mb": 313.82,
+    "sha256": "fcf378d3146dbb2dee202fb6ca0c1aae04eed2dd07e048480013b867f2c4bc1e"
   },
   {
     "id": "101010",
@@ -89,7 +95,9 @@
     "sample_zh_dur": 5.26,
     "release_tag": "v1.0.0",
     "asset_name": "101010_tushanxiaoyu_ja.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101010_tushanxiaoyu_ja.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101010_tushanxiaoyu_ja.zip",
+    "zip_mb": 313.93,
+    "sha256": "4ed5538195db4076be31f8255a3afbfbc20a0b65f34f81c981876588c93d4e27"
   },
   {
     "id": "101014",
@@ -112,7 +120,9 @@
     "sample_zh_dur": 7.9,
     "release_tag": "v1.0.0",
     "asset_name": "101014_lan_xiangzi_zh.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101014_lan_xiangzi_zh.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101014_lan_xiangzi_zh.zip",
+    "zip_mb": 314.22,
+    "sha256": "74ffc0b9e7636d458048a659f74341baef3ed38c6019fd26f1120060552cf6cf"
   },
   {
     "id": "101014",
@@ -135,7 +145,9 @@
     "sample_zh_dur": 5.14,
     "release_tag": "v1.0.0",
     "asset_name": "101014_lan_xiangzi_ja.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101014_lan_xiangzi_ja.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/101014_lan_xiangzi_ja.zip",
+    "zip_mb": 313.84,
+    "sha256": "1c06d1c4f8b7f20b117e9a758f8c5d9246506d01ee92ed6e512dba8f1f0fcb81"
   },
   {
     "id": "103002",
@@ -158,7 +170,9 @@
     "sample_zh_dur": 4.22,
     "release_tag": "v1.0.0",
     "asset_name": "103002_ruby_zh.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/103002_ruby_zh.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/103002_ruby_zh.zip",
+    "zip_mb": 313.82,
+    "sha256": "cd8554e30283a67b33555a8e448425e136df4ba50ddbfc6072f22ddf293448fd"
   },
   {
     "id": "103002",
@@ -181,7 +195,9 @@
     "sample_zh_dur": 5.54,
     "release_tag": "v1.0.0",
     "asset_name": "103002_ruby_ja.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/103002_ruby_ja.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/103002_ruby_ja.zip",
+    "zip_mb": 313.95,
+    "sha256": "a174618bec5d5fc5f6c9a2111415a6d6529d347e5fa6ba8c35c1ee14f16d47f5"
   },
   {
     "id": "104001",
@@ -204,7 +220,9 @@
     "sample_zh_dur": 4.54,
     "release_tag": "v1.0.0",
     "asset_name": "104001_minamoto_chiyo_zh.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/104001_minamoto_chiyo_zh.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/104001_minamoto_chiyo_zh.zip",
+    "zip_mb": 313.83,
+    "sha256": "21b6a7cc8a8b245905ea9b4ec334b8ffbd6c6fcaad5eb76ff3b46dd20d9e0ea8"
   },
   {
     "id": "104001",
@@ -227,7 +245,9 @@
     "sample_zh_dur": 4.78,
     "release_tag": "v1.0.0",
     "asset_name": "104001_minamoto_chiyo_ja.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/104001_minamoto_chiyo_ja.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/104001_minamoto_chiyo_ja.zip",
+    "zip_mb": 313.88,
+    "sha256": "1806b8ce9f7c24a24a166976586c3dbf1d87fabc9883fba9937763c9a90fc016"
   },
   {
     "id": "107002",
@@ -250,7 +270,9 @@
     "sample_zh_dur": 6.66,
     "release_tag": "v1.0.0",
     "asset_name": "107002_metsa_zh.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/107002_metsa_zh.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/107002_metsa_zh.zip",
+    "zip_mb": 314.02,
+    "sha256": "5c0792d8e3defbb96990692328e822c23b47e5dd341af644299d791487563ccc"
   },
   {
     "id": "107002",
@@ -273,7 +295,9 @@
     "sample_zh_dur": 4.82,
     "release_tag": "v1.0.0",
     "asset_name": "107002_metsa_ja.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/107002_metsa_ja.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/107002_metsa_ja.zip",
+    "zip_mb": 313.9,
+    "sha256": "dcdd9e79442261f42f648e090424fccfaef190fd8937f56bb7e911d9403162ad"
   },
   {
     "id": "107003",
@@ -296,7 +320,9 @@
     "sample_zh_dur": 7.06,
     "release_tag": "v1.0.0",
     "asset_name": "107003_abby_zh.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/107003_abby_zh.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/107003_abby_zh.zip",
+    "zip_mb": 314.01,
+    "sha256": "deacb917d073e495a03cc95476788e6e7a2fbf2ec8d0fb337e6bb2192ad474fc"
   },
   {
     "id": "107003",
@@ -319,7 +345,9 @@
     "sample_zh_dur": 6.34,
     "release_tag": "v1.0.0",
     "asset_name": "107003_abby_ja.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/107003_abby_ja.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/107003_abby_ja.zip",
+    "zip_mb": 314.11,
+    "sha256": "d2e1e89f78c861095346ffe647081a0fa4bf9b90e2d3503c3be69d7058101631"
   },
   {
     "id": "108002",
@@ -342,7 +370,9 @@
     "sample_zh_dur": 7.02,
     "release_tag": "v1.0.0",
     "asset_name": "108002_luruka_zh.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/108002_luruka_zh.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/108002_luruka_zh.zip",
+    "zip_mb": 314.07,
+    "sha256": "37db01ea3f8c25b1a30df9d5d7dec75e3b82726e323b33a8412a3bd7c64fbe48"
   },
   {
     "id": "108002",
@@ -365,7 +395,9 @@
     "sample_zh_dur": 4.9,
     "release_tag": "v1.0.0",
     "asset_name": "108002_luruka_ja.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/108002_luruka_ja.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/108002_luruka_ja.zip",
+    "zip_mb": 313.87,
+    "sha256": "190af9d41a1cd83edde35eae7d4ef539223942a5cce5b6a96d521b03f7db9e82"
   },
   {
     "id": "109001",
@@ -388,7 +420,9 @@
     "sample_zh_dur": 5.22,
     "release_tag": "v1.0.0",
     "asset_name": "109001_morwyn_zh.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/109001_morwyn_zh.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/109001_morwyn_zh.zip",
+    "zip_mb": 314.01,
+    "sha256": "6e977d218be474242e5a1214a0146da0576d645a61ce8ad203c198c9cd8097ea"
   },
   {
     "id": "109001",
@@ -411,7 +445,9 @@
     "sample_zh_dur": 4.46,
     "release_tag": "v1.0.0",
     "asset_name": "109001_morwyn_ja.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/109001_morwyn_ja.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/109001_morwyn_ja.zip",
+    "zip_mb": 313.82,
+    "sha256": "c2ac1769e37662d9b4dc77a9cac0ca11c13abf547e630b1b907078c623bacdfa"
   },
   {
     "id": "109002",
@@ -434,7 +470,9 @@
     "sample_zh_dur": 5.1,
     "release_tag": "v1.0.0",
     "asset_name": "109002_shalle_zh.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/109002_shalle_zh.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/109002_shalle_zh.zip",
+    "zip_mb": 313.9,
+    "sha256": "13a76c13e4958d35096418f81efc5dc9b6fe7f47ec68a4a8b9bf4727bba779ec"
   },
   {
     "id": "109002",
@@ -457,7 +495,9 @@
     "sample_zh_dur": 5.42,
     "release_tag": "v1.0.0",
     "asset_name": "109002_shalle_ja.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/109002_shalle_ja.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/109002_shalle_ja.zip",
+    "zip_mb": 313.99,
+    "sha256": "305b5661eb50aff77d3ba6427bbfd0db7253c91f166e3c8000fb700aa2a00fd1"
   },
   {
     "id": "111001",
@@ -480,7 +520,9 @@
     "sample_zh_dur": 4.98,
     "release_tag": "v1.0.0",
     "asset_name": "111001_faridah_zh.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/111001_faridah_zh.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/111001_faridah_zh.zip",
+    "zip_mb": 313.92,
+    "sha256": "d6cc747bb912639114900e2bcfa4d8315d7161200a98e3e6b394c9f87857931a"
   },
   {
     "id": "111001",
@@ -503,7 +545,9 @@
     "sample_zh_dur": 5.66,
     "release_tag": "v1.0.0",
     "asset_name": "111001_faridah_ja.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/111001_faridah_ja.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/111001_faridah_ja.zip",
+    "zip_mb": 313.9,
+    "sha256": "b683362bda227bcafabcad248c99185f159ce91d552ec09ac98fb5cc774e25ca"
   },
   {
     "id": "112001",
@@ -526,7 +570,9 @@
     "sample_zh_dur": 4.86,
     "release_tag": "v1.0.0",
     "asset_name": "112001_cathbelle_zh.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/112001_cathbelle_zh.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/112001_cathbelle_zh.zip",
+    "zip_mb": 313.86,
+    "sha256": "e0b0a4c2a9e5e8a62ee8f1f097e25e9490afde9661151e4baf9b5e1bfa7d17de"
   },
   {
     "id": "112001",
@@ -549,6 +595,8 @@
     "sample_zh_dur": 6.26,
     "release_tag": "v1.0.0",
     "asset_name": "112001_cathbelle_ja.zip",
-    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/112001_cathbelle_ja.zip"
+    "download_url": "https://github.com/Mingxia1/azur-promilia-voice-models/releases/download/v1.0.0/112001_cathbelle_ja.zip",
+    "zip_mb": 313.96,
+    "sha256": "3e697f8f315420eb31abe22408b6610b6e32de035ab79b487b17263822ce4f46"
   }
 ]
