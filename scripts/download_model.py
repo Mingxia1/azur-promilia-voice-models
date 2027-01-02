@@ -51,7 +51,7 @@ def download_with_progress(url: str, dst: Path) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Download Azur Promilia voice models from GitHub Releases")
     ap.add_argument("models", nargs="*", help="Model folder names or substrings (e.g. 101010_tushanxiaoyu_zh or ruby)")
-    ap.add_argument("--all", action="store_true", help="Download all 24 models (~7.4 GB)")
+    ap.add_argument("--all", action="store_true", help="Download all 50 models (~15.4 GB)")
     ap.add_argument("--lang", choices=["ZH", "JA"], default=None, help="Optional language filter when using --all or substring")
     ap.add_argument("--list", action="store_true", help="List available models and exit")
     ap.add_argument("--dest", type=Path, default=ROOT / "models", help="Destination models directory")
